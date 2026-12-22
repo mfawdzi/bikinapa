@@ -687,7 +687,8 @@ document.addEventListener('click',function(e){
 var SEMUA=[document.querySelector('.hero')].concat(PG,[FN]),AKTIF=SEMUA[0];
 function muat(){SEMUA.forEach(function(s){if(s.classList.contains('hid'))return;s.style.zoom='';var sisa=innerHeight-(s===SEMUA[0]?s.offsetTop:0)-8;s.style.zoom=Math.max(.75,Math.min(1,sisa/s.offsetHeight))})}
 function halaman(el){el.classList.remove('hid');muat();if(el===SEMUA[0])scrollTo(0,0);else el.scrollIntoView({behavior:'smooth'})}
-addEventListener('resize',muat);
+var lebarLama=innerWidth;
+addEventListener('resize',function(){if(innerWidth!==lebarLama){lebarLama=innerWidth;muat()}});
 document.addEventListener('toggle',muat,true);
 document.addEventListener('click',function(e){var a=e.target.closest('a[href^="#"]');if(!a||a.getAttribute('href').length<2)return;var t=document.querySelector(a.getAttribute('href'));if(SEMUA.indexOf(t)>-1){e.preventDefault();halaman(t)}});
 halaman(SEMUA[0]);
@@ -832,7 +833,8 @@ async function walk(el){
   document.querySelectorAll('.tunjuk').forEach(function(a){a.classList.remove('tunjuk')});
   el.classList.add('tunjuk');bukaRuang(el);
   var s=SEMUA.find(function(x){return x.contains(el)});
-  scrollTo({top:Math.max(s.getBoundingClientRect().top+scrollY,lantai+128-innerHeight),behavior:'smooth'});
+  if(el.getBoundingClientRect().top<0||lantai+128>scrollY+innerHeight)
+    scrollTo({top:Math.max(s.getBoundingClientRect().top+scrollY,lantai+128-innerHeight),behavior:'smooth'});
   var lebar=document.documentElement.clientWidth;
   await gerak(bot.offsetLeft<lebar/2?lebar-76:10);
 
@@ -899,7 +901,7 @@ async function ikut(){
   if(!pilih)return;
   munculT=n;sibuk=true;hide();
   document.querySelectorAll('.tunjuk').forEach(function(a){a.classList.remove('tunjuk')});
-  bukaRuang(pilih);
+  lantai=scrollY+innerHeight-130;
   var lebar=document.documentElement.clientWidth,
   x=posX===null?acak([10,lebar-76]):Math.min(posX,lebar-66);
   bot.classList.remove('dd','wk','bicara');bot.classList.toggle('fl',x>lebar/2);bot.dataset.p='';
